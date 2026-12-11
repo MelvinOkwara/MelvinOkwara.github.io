@@ -1,0 +1,25 @@
+name: Odinscores uptime check
+
+# Checks odinscores.com every 15 minutes. If the site is down (3 failed tries in a row),
+# this run fails and GitHub emails the repository owner.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check odinscores.com
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 20 https://odinscores.com/api/status || echo 000)
+            if [ "$code" = "200" ]; then echo "odinscores.com is up"; exit 0; fi
+            echo "Try $i: got HTTP $code"; sleep 30
+          done
+          echo "::error::odinscores.com looks DOWN (HTTP $code)"
+          exit 1
