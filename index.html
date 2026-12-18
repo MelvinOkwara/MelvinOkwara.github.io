@@ -9,8 +9,18 @@
 <meta property="og:title" content="Melvin Okwara — Software Engineer · Cloud &amp; Backend">
 <meta property="og:description" content="Software engineer specializing in cloud and backend. Builder of Odinscores and the Odins Pharmacy online store. Available for new projects and roles.">
 <meta property="og:site_name" content="Melvin Okwara">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://melvinokwara.github.io/">
+<meta property="og:image" content="https://melvinokwara.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Melvin Okwara — Software Engineer, Cloud &amp; Backend">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://melvinokwara.github.io/og-image.png">
 <meta name="theme-color" content="#0b8f5f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://melvinokwara.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
@@ -144,6 +154,26 @@
   footer{padding-block:2rem 2.6rem;text-align:center;color:var(--muted);font-size:.82rem}
   footer .name{font-family:var(--display);font-weight:600;color:var(--fg)}
 
+  /* Code panel (for projects without a live site) */
+  .code{aspect-ratio:16/10;margin:0;padding:1.1rem 1.2rem;overflow:hidden;
+    background:#0c1a14;color:#cfe6da;font:500 .74rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+  .role-pill{align-self:flex-start}
+  .code .c{color:#6f8f80}.code .k{color:#2fcf96}.code .s{color:#e3b263}
+
+  /* Desktop: use the width — three project cards side by side, services in a row */
+  @media (min-width:900px){
+    :root{--maxw:1120px}
+    .hero{padding-top:4.2rem;padding-bottom:3.6rem}
+    .hero h1{font-size:3.6rem}
+    .statement{max-width:52ch}
+    .work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:start}
+    .card{display:flex;flex-direction:column;height:100%}
+    .card-body{flex:1;display:flex;flex-direction:column}
+    .visit{margin-top:auto;padding-top:1rem}
+    .services{grid-template-columns:repeat(3,1fr);gap:1rem}
+    .contact{max-width:760px;margin-inline:auto;padding:1.8rem}
+  }
+
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -153,7 +183,7 @@
     <div class="eyebrow">Software Engineer · Cloud &amp; Backend</div>
     <h1>Melvin Okwara</h1>
     <div class="role">I build fast, reliable software — and run it in production.</div>
-    <p class="statement">From backend systems and cloud infrastructure to complete web platforms. Here are two I designed, shipped and keep live.</p>
+    <p class="statement">From backend systems and cloud infrastructure to complete web platforms. Here are a few I've designed, built and shipped.</p>
     <div class="chips">
       <span class="chip">Go</span><span class="chip">Python</span><span class="chip">JavaScript / React</span>
       <span class="chip">AWS</span><span class="chip">Kubernetes</span><span class="chip">Docker</span>
@@ -203,6 +233,31 @@
             <span class="tag">Performance</span><span class="tag">Security</span>
           </div>
           <a class="visit" href="https://pharmacy.odins-group.com" target="_blank" rel="noopener">Visit live site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="frame"><div class="dots"><i></i><i></i><i></i></div><div class="url">github.com/MelvinOkwara/Distributed-Ledger-API</div></div>
+<pre class="code" aria-hidden="true"><span class="c">// one transfer per account, on every node</span>
+mutex := rs.NewMutex(<span class="s">"lock-"</span> + from)
+<span class="k">if</span> mutex.Lock() != <span class="k">nil</span> { <span class="k">return</span> <span class="c">// 409</span> }
+<span class="k">defer</span> mutex.Unlock()
+<span class="c">// debit, credit, ledger: all or nothing</span>
+tx, _ := db.Begin()
+tx.Exec(debit, amount, from)
+tx.Exec(credit, amount, to)
+tx.Commit()</pre>
+        <div class="card-body">
+          <span class="role-pill">Backend engineering</span>
+          <h3>Distributed Ledger API</h3>
+          <p>A money-transfer API built to prevent double-spending when it runs on several nodes at once. A Redis distributed lock (Redsync) lets only one transfer touch an account at a time, and a PostgreSQL transaction makes the debit, credit and ledger entry succeed or fail together.</p>
+          <div class="tags">
+            <span class="tag">Go</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span>
+            <span class="tag">Concurrency</span><span class="tag">Docker Compose</span>
+          </div>
+          <a class="visit" href="https://github.com/MelvinOkwara/Distributed-Ledger-API" target="_blank" rel="noopener">View code on GitHub
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>
           </a>
         </div>
